@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Clock</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: transparent;
+      color: #0a2540;
+      text-align: center;
+      padding-top: 10px;
+      margin: 0;
+    }
+    #clock {
+      font-size: 30px;
+      font-weight: bold;
+    }
+    #date {
+      font-size: 20px;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <div id="clock"></div>
+  <div id="date"></div>
+
+  <script>
+    function updateClock() {
+      const now = new Date();
+      const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+      const time = now.toLocaleTimeString('en-GB'); // 24-hour format
+      const date = now.toLocaleDateString('en-GB', options);
+      document.getElementById('clock').textContent = time;
+      document.getElementById('date').textContent = date;
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+  </script>
+</body>
+</html>
